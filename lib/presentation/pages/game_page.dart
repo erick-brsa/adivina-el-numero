@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../bloc/game_bloc.dart';
-import '../bloc/game_state.dart';
 import '../widgets/attempts_counter.dart';
 import '../widgets/difficulty_selector.dart';
 import '../widgets/game_result_banner.dart';
 import '../widgets/guess_input.dart';
 import '../widgets/hint_columns.dart';
+
+const double _hintColumnsHeight = 300;
 
 class GamePage extends StatelessWidget {
   const GamePage({super.key});
@@ -24,20 +23,10 @@ class GamePage extends StatelessWidget {
             children: [
               const GuessInput(),
               const SizedBox(height: 16),
-              Center(
-                child: BlocBuilder<GameBloc, GameState>(
-                  buildWhen: (previous, current) =>
-                      previous.attemptsRemaining != current.attemptsRemaining ||
-                      previous.maxAttempts != current.maxAttempts,
-                  builder: (context, state) => AttemptsCounter(
-                    remaining: state.attemptsRemaining,
-                    total: state.maxAttempts,
-                  ),
-                ),
-              ),
+              const AttemptsCounter(),
               const GameResultBanner(),
               const SizedBox(height: 16),
-              const SizedBox(height: 300, child: HintColumns()),
+              const SizedBox(height: _hintColumnsHeight, child: HintColumns()),
               const SizedBox(height: 16),
               const DifficultySelector(),
             ],
