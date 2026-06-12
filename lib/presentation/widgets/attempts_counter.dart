@@ -8,6 +8,13 @@ import '../bloc/game_state.dart';
 class AttemptsCounter extends StatelessWidget {
   const AttemptsCounter({super.key});
 
+  Color _urgencyColor(int remaining, int total) {
+    final ratio = total == 0 ? 1.0 : remaining / total;
+    if (ratio <= 0.2) return AppColors.failure;
+    if (ratio <= 0.4) return AppColors.lowerHint;
+    return AppColors.textPrimary;
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<GameBloc, GameState>(
@@ -34,12 +41,18 @@ class AttemptsCounter extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                '${state.attemptsRemaining} / ${state.maxAttempts}',
-                style: const TextStyle(
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 250),
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
+                  color: _urgencyColor(
+                    state.attemptsRemaining,
+                    state.maxAttempts,
+                  ),
+                ),
+                child: Text(
+                  '${state.attemptsRemaining} / ${state.maxAttempts}',
                 ),
               ),
             ],
