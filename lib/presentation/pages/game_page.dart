@@ -5,6 +5,7 @@ import '../bloc/game_bloc.dart';
 import '../bloc/game_state.dart';
 import '../widgets/attempts_counter.dart';
 import '../widgets/guess_input.dart';
+import '../widgets/hint_columns.dart';
 
 class GamePage extends StatelessWidget {
   const GamePage({super.key});
@@ -14,7 +15,7 @@ class GamePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Adivina el número')),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,6 +33,8 @@ class GamePage extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),
+              const SizedBox(height: 300, child: HintColumns()),
             ],
           ),
         ),
