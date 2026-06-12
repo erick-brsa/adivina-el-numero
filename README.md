@@ -2,6 +2,12 @@
 
 Este proyecto presenta el desarrollo de una versión interactiva del juego "Adivina el número". La premisa servirá como base para implementar un manejo de estados sólido, validaciones estrictas y la construcción de una interfaz dinámica.
 
+## Vista previa
+
+<p align="center">
+  <img src="screenshots/demo.gif" alt="Demo de Adivina el Número" width="280" />
+</p>
+
 ## Sobre el proyecto
 
 El objetivo central de la aplicación será desafiar al usuario a descubrir un número secreto generado aleatoriamente. Para lograrlo, el juego proporcionará retroalimentación visual continua ("mayor que" o "menor que") que ayudará a deducir la respuesta antes de agotar los intentos.
@@ -16,6 +22,6 @@ El juego adaptará los rangos y la cantidad de intentos permitidos de la siguien
 | Nivel | Rango del número secreto | Intentos permitidos |
 | --- | --- | --- |
 | **Fácil** | 1 al 10 | 5 |
-| **Medio** | 1 al 20 | 8 |
+| **Normal** | 1 al 20 | 8 |
 | **Difícil** | 1 al 100 | 15 |
 | **Extremo** | 1 al 1000 | 25 |
