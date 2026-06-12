@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/game_bloc.dart';
 import '../bloc/game_state.dart';
 import '../widgets/attempts_counter.dart';
+import '../widgets/difficulty_selector.dart';
 import '../widgets/guess_input.dart';
 import '../widgets/hint_columns.dart';
 
@@ -35,6 +36,8 @@ class GamePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const SizedBox(height: 300, child: HintColumns()),
+              const SizedBox(height: 16),
+              const DifficultySelector(),
             ],
           ),
         ),
