@@ -17,5 +17,5 @@ El juego adaptará los rangos y la cantidad de intentos permitidos de la siguien
 | --- | --- | --- |
 | **Fácil** | 1 al 10 | 5 |
 | **Medio** | 1 al 20 | 8 |
-| **Avanzado** | 1 al 100 | 15 |
+| **Difícil** | 1 al 100 | 15 |
 | **Extremo** | 1 al 1000 | 25 |
